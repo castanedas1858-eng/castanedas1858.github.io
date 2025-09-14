@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Encuentra el corazón blanco</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #000 0%, #111 100%);
+      font-family: 'Press Start 2P', cursive;
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+      animation: fondo 10s infinite linear;
+    }
+
+    @keyframes fondo {
+      0% { background-position: 0 0; }
+      100% { background-position: 1000px 1000px; }
+    }
+
+    h1 {
+      margin-top: 20px;
+      font-size: 24px;
+      color: #ff00ff;
+      text-shadow: 2px 2px #000, 0 0 10px #ff00ff;
+      animation: parpadeo 1.5s infinite;
+    }
+
+    @keyframes parpadeo {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    #juego {
+      position: relative;
+      width: 100vw;
+      height: 80vh;
+      margin-top: 20px;
+      overflow: hidden;
+    }
+
+    .icono {
+      position: absolute;
+      font-size: 20px;
+      cursor: pointer;
+      user-select: none;
+      color: #fff;
+      text-shadow: 0 0 5px #00ffff;
+      transition: transform 0.2s;
+    }
+
+    .icono:hover {
+      transform: scale(1.2);
+    }
+
+    .corazon {
+      font-size: 22px;
+      color: #ffffff;
+      text-shadow: 0 0 10px #ffffff;
+    }
+
+    #mensaje {
+      font-size: 18px;
+      margin-top: 20px;
+      color: #00ffcc;
+      text-shadow: 0 0 8px #00ffcc;
+      animation: brillo 2s infinite;
+    }
+
+    @keyframes brillo {
+      0%, 100% { text-shadow: 0 0 8px #00ffcc; }
+      50% { text-shadow: 0 0 20px #00ffcc; }
+    }
+
+    #siguiente {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 15px 30px;
+      background-color: #00ff99;
+      border: none;
+      font-family: 'Press Start 2P', cursive;
+      color: #000;
+      cursor: pointer;
+      box-shadow: 0 0 15px #00ff99, 0 0 30px #00ff99;
+      text-transform: uppercase;
+      z-index: 1000;
+      animation: pulso 1.5s infinite;
+    }
+
+    @keyframes pulso {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.1); }
+    }
+
+    #siguiente:hover {
+      background-color: #00cc88;
+      box-shadow: 0 0 20px #00cc88, 0 0 40px #00cc88;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎯 Encuentra el corazón blanco</h1>
+  <div id="juego"></div>
+  <div id="mensaje"></div>
+  <button id="siguiente" onclick="window.location.href='pag8.html'">NIVEL 8 ▶</button>
+
+  <script>
+    const juego = document.getElementById("juego");
+    const mensaje = document.getElementById("mensaje");
+    const siguiente = document.getElementById("siguiente");
+
+    const iconos = [
+      "😊", "⭐", "🌟", "🎵", "🍀", "🔥", "🎮", "⚡", "👾", "💎",
+      "💖", "💘", "💓", "❤️‍🔥", "🧡", "💗", "💞", "💕", "💟", "❤️"
+    ];
+    const total = 300;
+    const corazon = "🤍"; // Corazón blanco
+
+    function crearJuego() {
+      for (let i = 0; i < total; i++) {
+        const icono = document.createElement("div");
+        icono.classList.add("icono");
+        icono.textContent = iconos[Math.floor(Math.random() * iconos.length)];
+        icono.style.left = Math.random() * 98 + "vw";
+        icono.style.top = Math.random() * 78 + "vh";
+        juego.appendChild(icono);
+      }
+
+      const corazonIcono = document.createElement("div");
+      corazonIcono.classList.add("icono", "corazon");
+      corazonIcono.textContent = corazon;
+      corazonIcono.style.left = Math.random() * 98 + "vw";
+      corazonIcono.style.top = Math.random() * 78 + "vh";
+      corazonIcono.onclick = ganar;
+      juego.appendChild(corazonIcono);
+    }
+
+    function ganar() {
+      mensaje.textContent = "💘 ¡Lo encontraste!";
+      siguiente.style.display = "block";
+    }
+
+    crearJuego();
+  </script>
+
+</body>
+</html>

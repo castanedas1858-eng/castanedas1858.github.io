@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sopa de Letras Poética</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Press Start 2P', cursive;
+      text-align: center;
+      background: radial-gradient(circle, #111 0%, #000 100%);
+      color: #00ffcc;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 20px;
+      color: #ff00ff;
+      text-shadow: 2px 2px #000;
+      margin-bottom: 20px;
+    }
+
+    table {
+      margin: 0 auto;
+      border-collapse: collapse;
+      box-shadow: 0 0 20px #00ffcc;
+    }
+
+    td {
+      width: 35px;
+      height: 35px;
+      text-align: center;
+      border: 1px solid #00ffcc;
+      font-size: 18px;
+      color: #fff;
+      background-color: #222;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s;
+    }
+
+    td:hover {
+      background-color: #333;
+    }
+
+    td.found {
+      background-color: #00ffcc;
+      color: #000;
+      font-weight: bold;
+    }
+
+    #palabras {
+      margin-top: 30px;
+    }
+
+    #palabras h3 {
+      color: #ff00ff;
+      text-shadow: 1px 1px #000;
+    }
+
+    #lista {
+      list-style: none;
+      padding: 0;
+      margin: 0 auto;
+      max-width: 400px;
+    }
+
+    #lista li {
+      margin: 5px 0;
+      color: #fff;
+    }
+
+    #lista li::before {
+      content: "▶ ";
+      color: #00ffcc;
+    }
+
+    #acceso {
+      display: none;
+      margin-top: 40px;
+    }
+
+    input {
+      padding: 10px;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 14px;
+      background-color: #000;
+      color: #00ffcc;
+      border: 2px solid #00ffcc;
+      outline: none;
+      width: 80%;
+      max-width: 400px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 14px;
+      background-color: #ff00ff;
+      color: #000;
+      border: none;
+      margin-top: 10px;
+      cursor: pointer;
+      box-shadow: 0 0 10px #ff00ff;
+      text-transform: uppercase;
+    }
+
+    button:hover {
+      background-color: #cc00cc;
+    }
+
+    #error {
+      color: red;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🔍 Encuentra todas las palabras ocultas</h1>
+
+  <table id="sopa"></table>
+
+  <div id="palabras">
+    <h3>Palabras a encontrar:</h3>
+    <ul id="lista"></ul>
+  </div>
+
+  <div id="acceso">
+    <p>🔐 Introduzca la contraseña para continuar:</p>
+    <input type="password" id="clave" placeholder="Escribe la frase completa">
+    <br>
+    <button onclick="verificarClave()">NIVEL 7 ▶</button>
+    <p id="error"></p>
+  </div>
+
+  <script>
+    const palabras = [
+      "Tus", "labios", "son", "el", "mapa", "que", "siempre", "quise", "explorar",
+      "Un", "viaje", "sin", "final", "lleno", "de", "secretos", "y", "promesas"
+    ];
+    const gridSize = 20;
+    let palabrasEncontradas = [];
+
+    const sopa = document.getElementById("sopa");
+    const letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    let matriz = [];
+
+    for (let i = 0; i < gridSize; i++) {
+      let fila = [];
+      let tr = document.createElement("tr");
+      for (let j = 0; j < gridSize; j++) {
+        let letra = letras[Math.floor(Math.random() * letras.length)];
+        let td = document.createElement("td");
+        td.textContent = letra;
+        td.dataset.row = i;
+        td.dataset.col = j;
+        tr.appendChild(td);
+        fila.push(td);
+      }
+      sopa.appendChild(tr);
+      matriz.push(fila);
+    }
+
+    function insertarPalabra(palabra) {
+      const dir = Math.floor(Math.random() * 3); // 0: horizontal, 1: vertical, 2: diagonal
+      const palabraMayus = palabra.toUpperCase();
+      let fila, col;
+      let intentos = 0;
+      let colocada = false;
+
+      while (!colocada && intentos < 100) {
+        intentos++;
+        fila = Math.floor(Math.random() * gridSize);
+        col = Math.floor(Math.random() * gridSize);
+
+        let puedeColocar = true;
+
+        for (let i = 0; i < palabraMayus.length; i++) {
+          let r = fila + (dir === 1 ? i : dir === 2 ? i : 0);
+          let c = col + (dir === 0 ? i : dir === 2 ? i : 0);
+
+          if (r >= gridSize || c >= gridSize || matriz[r][c].dataset.palabra) {
+            puedeColocar = false;
+            break;
+          }
+        }
+
+        if (puedeColocar) {
+          for (let i = 0; i < palabraMayus.length; i++) {
+            let r = fila + (dir === 1 ? i : dir === 2 ? i : 0);
+            let c = col + (dir === 0 ? i : dir === 2 ? i : 0);
+            matriz[r][c].textContent = palabraMayus[i];
+            matriz[r][c].dataset.palabra = palabra;
+          }
+          colocada = true;
+        }
+      }
+    }
+
+    palabras.forEach(insertarPalabra);
+
+    const lista = document.getElementById("lista");
+    palabras.forEach(p => {
+      let li = document.createElement("li");
+      li.textContent = p;
+      li.id = "palabra-" + p;
+      lista.appendChild(li);
+    });
+
+    sopa.addEventListener("click", function(e) {
+      if (e.target.tagName === "TD" && e.target.dataset.palabra) {
+        let palabra = e.target.dataset.palabra;
+        if (!palabrasEncontradas.includes(palabra)) {
+          palabrasEncontradas.push(palabra);
+          document.getElementById("palabra-" + palabra).style.textDecoration = "line-through";
+          marcarPalabra(palabra);
+          if (palabrasEncontradas.length === palabras.length) {
+            document.getElementById("acceso").style.display = "block";
+          }
+        }
+      }
+    });
+
+    function marcarPalabra(palabra) {
+      matriz.forEach(fila => {
+        fila.forEach(celda => {
+          if (celda.dataset.palabra === palabra) {
+            celda.classList.add("found");
+          }
+        });
+      });
+    }
+
+    function verificarClave() {
+      const clave = document.getElementById("clave").value.trim().toLowerCase();
+      const correcta = "tus labios son el mapa que siempre quise explorar un viaje sin final lleno de secretos y promesas";
+      if (clave === correcta) {
+        window.location.href = "pag7.html";
+      } else {
+        document.getElementById("error").textContent = "❌ Contraseña incorrecta. Intenta de nuevo.";
+      }
+    }
+  </script>
+
+</body>
+</html>

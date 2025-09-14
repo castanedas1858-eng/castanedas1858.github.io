@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Último Nivel</title>
+  
+  <style>
+    body {
+      font-family: 'Press Start 2P', cursive;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: radial-gradient(circle at center, #000000 0%, #1a001a 100%);
+      color: #00ffcc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .fila-botones {
+      display: flex;
+      gap: 20px;
+      padding: 20px;
+      width: 100%;
+      justify-content: center;
+      background-color: #330033;
+      box-shadow: 0 0 10px #ff00ff;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 14px;
+      background-color: #000;
+      color: #00ffcc;
+      border: 2px solid #00ffcc;
+      text-transform: uppercase;
+      box-shadow: 0 0 10px #00ffcc;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #00ffcc;
+      color: #ff00ff;
+      border-color: #ff00ff;
+      text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff;
+    }
+
+    #mensaje {
+      font-size: 16px;
+      text-align: center;
+      color: #00ffcc;
+      margin-top: 80px;
+      width: 80%;
+      white-space: pre-wrap;
+    }
+
+    #pregunta {
+      margin-top: 40px;
+      display: none;
+      text-align: center;
+      color: #ff00ff;
+      background-color: #1a001a;
+      border: 2px solid #ff00ff;
+      padding: 20px;
+      box-shadow: 0 0 15px #ff00ff;
+      border-radius: 10px;
+      width: 80%;
+      max-width: 500px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    #pregunta p {
+      font-size: 14px;
+      margin-bottom: 10px;
+      text-shadow: 0 0 5px #ff00ff;
+    }
+
+    #respuesta {
+      padding: 10px;
+      font-size: 14px;
+      background-color: #000;
+      color: #00ffcc;
+      border: 2px solid #00ffcc;
+      width: 80%;
+      max-width: 300px;
+      text-align: center;
+      box-shadow: 0 0 10px #00ffcc;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    #respuesta:focus {
+      outline: none;
+      border-color: #ff00ff;
+      color: #ff00ff;
+      box-shadow: 0 0 15px #ff00ff;
+    }
+
+    #enviar {
+      padding: 10px 20px;
+      font-size: 14px;
+      background-color: #000;
+      color: #ff00ff;
+      border: 2px solid #ff00ff;
+      margin-top: 10px;
+      cursor: pointer;
+      box-shadow: 0 0 10px #ff00ff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    #enviar:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #ff00ff;
+      color: #00ffcc;
+      border-color: #00ffcc;
+      text-shadow: 0 0 5px #00ffcc, 0 0 10px #00ffcc;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="fila-botones">
+    <button onclick="escribirTexto('ÑBñC VR MYWCDKWOÑ CEÑXY MYVY CR UK MYWMRÑWCK CÑ MÑ QELRÑBK RNY QKMRK YDBY NEÑXY. ÑbÑC K AERÑW FÑY KU MÑBBKB UYC YSYC. cEBMKWNY MRñUYC, NYvKWNY WKFRYC,OYMKWNY EWRFÑBCYC, I CRW ÑVLKBPY, dKU MEKU RBYWrK, ÑBÑC UK BKJyW NÑ VR NÑCFÑUX,NÑ VR RWCYVWRY,VFWnY NEBVRÑBK I WY ÑCDEFRÑBK KZAPKNy. ZÑWCKWNYDÑ, KVKWNYOÑ. UK KUVYQKNK ÑC DÑCDRPY NÑ VRC WYMQÑC AEÑBRÑWNYOÑ. KAFR, K VR UKNY,QKCDK UK ZEWDK NÑ VR LBKJY ÑHDÑWNRNY,QKCDK ÑU UKNY NÑ UK MKVK NYWNÑ CÑ ÑCMEMQKW VRC UKDRNYC.CYVYC CYU I UEWK,LUKWMY I WÑPBY, KJEMKB  I CKU . WYC DYMKVYC I KUÑSKVYC MYVY NKWJK E WRFÑBCKU. IY FYI, DE OÑ FKC.CYVYC WÑMÑCKBRYC ZKBK FRFRB, CYLBÑFRFRB,CYLBÑ UUÑFKB UK FRNK EWRMK AEÑ DÑWNBKC. DE UY ÑBÑC CRÑVZBÑ UY ÑCÑ CEÑXY AEÑ VÑ BÑMEÑBNK AEÑ ÑCOYI FRFY. AEÑ DYNY ÑC BÑKU. AEÑ DE ÑBÑC BÑKU')">¡Último Nivel!</button>
+  </div>
+
+  <p id="mensaje"></p>
+
+  <div id="pregunta">
+    <p>🧠 ¿Cuál es la clave secreta?</p>
+    <input type="text" id="respuesta" placeholder="Escribe tu respuesta aquí">
+    <br>
+    <button id="enviar" onclick="verificarRespuesta()">Enviar</button>
+  </div>
+
+  <script>
+    let intervaloActual = null;
+
+    function escribirTexto(mensaje) {
+      if (intervaloActual) {
+        clearInterval(intervaloActual);
+        intervaloActual = null;
+      }
+
+      const elemento = document.getElementById('mensaje');
+      const pregunta = document.getElementById('pregunta');
+      elemento.textContent = '';
+      pregunta.style.display = 'none';
+      let i = 0;
+
+      intervaloActual = setInterval(() => {
+        if (i < mensaje.length) {
+          elemento.textContent += mensaje.charAt(i);
+          i++;
+        } else {
+          clearInterval(intervaloActual);
+          intervaloActual = null;
+          pregunta.style.display = 'block';
+        }
+      }, 40);
+    }
+
+    function verificarRespuesta() {
+      const respuesta = document.getElementById('respuesta').value.trim().toLowerCase();
+      const claveCorrecta = 'eres mi todo';
+
+      if (respuesta === claveCorrecta) {
+        window.location.href = 'pag11.html';
+      } else {
+        alert('❌ Respuesta incorrecta. Intenta de nuevo.');
+      }
+    }
+  </script>
+
+</body>
+</html>
+
+
+

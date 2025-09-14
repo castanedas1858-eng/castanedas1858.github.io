@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulario Nivel 1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: radial-gradient(circle, #111 0%, #000 100%);
+      font-family: 'Press Start 2P', cursive;
+      color: #00ffcc;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #ff00ff;
+      text-shadow: 2px 2px #000;
+      margin-bottom: 30px;
+    }
+
+    form {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin: 20px 0 5px;
+      font-size: 12px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 12px;
+      background-color: #000;
+      color: #00ffcc;
+      border: 2px solid #00ffcc;
+      outline: none;
+    }
+
+    #siguienteNivel {
+      display: none;
+      margin-top: 30px;
+      padding: 15px 30px;
+      background-color: #00ff99;
+      border: none;
+      color: #000;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 0 15px #00ff99;
+      text-transform: uppercase;
+      animation: pulso 1.5s infinite;
+    }
+
+    @keyframes pulso {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    #mensaje {
+      margin-top: 20px;
+      color: #ff00ff;
+      font-size: 14px;
+      text-shadow: 0 0 10px #ff00ff;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🧠 Nivel 1: Responde y desbloquea</h1>
+
+  <form id="formulario">
+    <label>1. ¿que dia fue nuestra primera llamada?</label>
+    <input type="text" name="p1">
+
+    <label>2. ¿en que mes fue nuestra primera llamada?</label>
+    <input type="text" name="p2">
+
+    <label>3. ¿mami suegra?</label>
+    <input type="text" name="p3">
+
+    <label>4. ¿primera cancion que te dedique?</label>
+    <input type="text" name="p4">
+
+    <label>5. ¿que dice una loba solitaria?</label>
+    <input type="text" name="p5">
+
+    <label>6. ¿salon o jardin?</label>
+    <input type="text" name="p6">
+
+    <label>7. ¿luna de miel en?</label>
+    <input type="text" name="p7">
+
+    <label>8. ¿eres mi ojitos de?</label>
+    <input type="text" name="p8">
+
+    <label>9. ¿eres un gatito color?</label>
+    <input type="text" name="p9">
+
+    <label>10. ¿cuantas hijitas?</label>
+    <input type="text" name="p10">
+  </form>
+
+  <div id="mensaje"></div>
+  <button id="siguienteNivel" onclick="window.location.href='pag10.html'">NIVEL 10 ▶</button>
+
+  <script>
+    const respuestas = {
+      p1: "5",
+      p2: "julio",
+      p3: "uwouwo",
+      p4: "cachito",
+      p5: "bete malditasea",
+      p6: "jardin",
+      p7: "la toscana",
+      p8: "tapioca",
+      p9: "blanco",
+      p10: "2"
+    };
+
+    const formulario = document.getElementById("formulario");
+    const mensaje = document.getElementById("mensaje");
+    const boton = document.getElementById("siguienteNivel");
+
+    formulario.addEventListener("input", () => {
+      let correctas = 0;
+      const datos = new FormData(formulario);
+
+      for (let clave in respuestas) {
+        const valor = datos.get(clave)?.trim().toLowerCase();
+        if (valor === respuestas[clave]) {
+          correctas++;
+        }
+      }
+
+      if (correctas === 10) {
+        mensaje.textContent = "✅ ¡Todas correctas!";
+        boton.style.display = "inline-block";
+      } else {
+        mensaje.textContent = `Respuestas correctas: ${correctas}/10`;
+        boton.style.display = "none";
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Memorama Arcade</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+    body {
+      font-family: 'Press Start 2P', cursive;
+      background: radial-gradient(circle, #111 0%, #000 100%);
+      color: #fff;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      margin-top: 30px;
+      font-size: 20px;
+      color: #00ffff;
+      text-shadow: 2px 2px #000, 0 0 10px #00ffff;
+      animation: parpadeo 1.5s infinite;
+    }
+
+    @keyframes parpadeo {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(10, 80px);
+      gap: 15px;
+      justify-content: center;
+      margin: 40px auto;
+      max-width: 90vw;
+    }
+
+    .card {
+      width: 80px;
+      height: 80px;
+      perspective: 600px;
+    }
+
+    .card-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s;
+    }
+
+    .card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backface-visibility: hidden;
+      font-size: 10px;
+      padding: 5px;
+      text-align: center;
+      box-shadow: 0 0 10px #00ffcc;
+    }
+
+    .card-front {
+      background-color: #222;
+      border: 2px solid #00ffff;
+    }
+
+    .card-back {
+      background-color: #00ffcc;
+      color: #000;
+      transform: rotateY(180deg);
+      font-weight: bold;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      transition: transform 0.2s;
+    }
+
+    #winMessage {
+      margin-top: 50px;
+      font-size: 28px;
+      color: #ff00ff;
+      text-shadow: 0 0 15px #ff00ff, 2px 2px #000;
+      display: none;
+      animation: pulso 2s infinite;
+    }
+
+    @keyframes pulso {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    #nextPageBtn {
+      display: none;
+      margin-top: 30px;
+      padding: 15px 30px;
+      font-size: 14px;
+      background-color: #00ffcc;
+      color: #000;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      box-shadow: 0 0 15px #00ffcc;
+      text-transform: uppercase;
+      font-family: 'Press Start 2P', cursive;
+    }
+
+    #nextPageBtn:hover {
+      background-color: #00ccaa;
+      box-shadow: 0 0 20px #00ccaa;
+    }
+  </style>
+</head>
+<body>
+  <h1>🕹️ Memorama</h1>
+  <div class="grid" id="gameBoard"></div>
+  <div id="winMessage">¡Eres eso y más !!!!</div>
+  <button id="nextPageBtn" onclick="window.location.href='pag9.html'">NIVEL 9 ▶</button>
+
+  <script>
+    const emojis = [
+      "guapa", "inteligente", "valiente", "amable", "curiosa", "protectora", "empatica", "paciente", "dulce", "comprensiva",
+      "romantica", "generosa", "respetuosa", "autentica", "sensible", "atractiva", "interesante", "fuerte", "graciosa", "perfecta"
+    ];
+
+    const cards = [...emojis, ...emojis];
+    const shuffled = cards.sort(() => 0.5 - Math.random());
+
+    const gameBoard = document.getElementById("gameBoard");
+    const winMessage = document.getElementById("winMessage");
+    const nextPageBtn = document.getElementById("nextPageBtn");
+
+    let flippedCards = [];
+    let matchedPairs = 0;
+
+    shuffled.forEach((emoji, index) => {
+      const card = document.createElement("div");
+      card.classList.add("card");
+      card.dataset.emoji = emoji;
+      card.dataset.index = index;
+
+      const cardInner = document.createElement("div");
+      cardInner.classList.add("card-inner");
+
+      const front = document.createElement("div");
+      front.classList.add("card-front");
+
+      const back = document.createElement("div");
+      back.classList.add("card-back");
+      back.textContent = emoji;
+
+      cardInner.appendChild(front);
+      cardInner.appendChild(back);
+      card.appendChild(cardInner);
+
+      card.addEventListener("click", () => {
+        if (card.classList.contains("flipped") || flippedCards.length === 2) return;
+
+        card.classList.add("flipped");
+        flippedCards.push(card);
+
+        if (flippedCards.length === 2) {
+          const [card1, card2] = flippedCards;
+          if (card1.dataset.emoji === card2.dataset.emoji) {
+            matchedPairs++;
+            flippedCards = [];
+            if (matchedPairs === emojis.length) {
+              winMessage.style.display = "block";
+              nextPageBtn.style.display = "inline-block";
+            }
+          } else {
+            setTimeout(() => {
+              card1.classList.remove("flipped");
+              card2.classList.remove("flipped");
+              flippedCards = [];
+            }, 1000);
+          }
+        }
+      });
+
+      gameBoard.appendChild(card);
+    });
+  </script>
+</body>
+</html>

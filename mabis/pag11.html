@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🎮 Video Retro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: radial-gradient(circle at center, #000000 0%, #1a001a 100%);
+      color: #00ffcc;
+      font-family: 'Press Start 2P', cursive;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .yt-link {
+      display: inline-block;
+      padding: 20px 30px;
+      background: #000;
+      color: #00ffcc;
+      text-decoration: none;
+      border: 3px solid #00ffcc;
+      border-radius: 12px;
+      box-shadow: 0 0 15px #00ffcc, 0 0 30px #00ffcc inset;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.2s ease-in-out;
+      animation: pulse 2s infinite;
+    }
+
+    .yt-link:hover {
+      color: #ff00ff;
+      border-color: #ff00ff;
+      box-shadow: 0 0 20px #ff00ff, 0 0 40px #ff00ff inset;
+      transform: scale(1.05);
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 15px #00ffcc, 0 0 30px #00ffcc inset; }
+      50% { box-shadow: 0 0 25px #00ffcc, 0 0 50px #00ffcc inset; }
+      100% { box-shadow: 0 0 15px #00ffcc, 0 0 30px #00ffcc inset; }
+    }
+  </style>
+</head>
+<body>
+  <a class="yt-link" href="https://youtu.be/ZRVIVpgAraA?si=oL-LpLcx6yKWAgU2" target="_blank" rel="noopener noreferrer">
+    ▶ 
+  </a>
+</body>
+</html>

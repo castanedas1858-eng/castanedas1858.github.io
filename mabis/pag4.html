@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>musica para tu corazoncito</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Press Start 2P', cursive;
+      background: linear-gradient(to bottom, #0f0f0f, #1a1a1a);
+      color: #00ffcc;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 20px;
+      color: #ff00cc;
+      text-shadow: 2px 2px #000;
+      margin: 40px 0 20px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(5, auto);
+      gap: 20px;
+      width: 90%;
+      max-width: 800px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: #222;
+      border: 2px solid #00ffcc;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 0 15px #00ffcc;
+      transition: transform 0.3s ease;
+    }
+
+    .container:hover {
+      transform: scale(1.05);
+    }
+
+    .container img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 2px solid #ff00cc;
+    }
+
+    .description {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #fff;
+    }
+
+    .container button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background-color: #ff00cc;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 0 10px #ff00cc;
+    }
+
+    .container button:hover {
+      background-color: #cc00aa;
+    }
+
+    .extra-section {
+      max-width: 600px;
+      margin: 40px auto;
+      background-color: #111;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px #ffcc00;
+      text-align: center;
+      border: 2px solid #ffcc00;
+    }
+
+    .extra-section input {
+      padding: 10px;
+      width: 80%;
+      margin-top: 10px;
+      border: 2px solid #ffcc00;
+      border-radius: 8px;
+      background-color: #222;
+      color: #fff;
+    }
+
+    .extra-section button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #00ffcc;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 0 10px #00ffcc;
+    }
+
+    .extra-section button:hover {
+      background-color: #00ccaa;
+    }
+
+    #botonExtra {
+      display: none;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎵 musica para tu corazoncito🎵</h1>
+<div class="gallery">
+  <div class="container">
+    <img src="1.jpg" alt="Canción 1">
+    <div class="description">si supieras - kevin kaarl</div>
+    <button onclick="window.location.href='https://open.spotify.com/intl-es/track/1RQkKTyJZhFERJy6t5gIbv?si=48f39bd9f3b94d91'">Escuchar en Spotify</button>
+  </div>
+  <div class="container">
+    <img src="2.jpg" alt="Canción 2">
+    <div class="description">lo que siento - cuco</div>
+    <button onclick="window.location.href='https://open.spotify.com/intl-es/track/4CYeId6mLAasOb6o0NCz4Y?si=1a0a8b7a81204743'">Escuchar en Spotify</button>
+  </div>
+  <div class="container">
+    <img src="3.jpg" alt="Canción 3">
+    <div class="description">cuando tú me miras, - eslabón armado</div>
+    <button onclick="window.location.href='https://open.spotify.com/intl-es/track/5kItv0UayV5g4Xs9FMshDR?si=04aa54abc74c4bbd'">Escuchar en Spotify</button>
+  </div>
+  <div class="container">
+    <img src="4.jpg" alt="Canción 4">
+    <div class="description">eres tú - carla morrison</div>
+    <button onclick="window.location.href='https://open.spotify.com/intl-es/track/75zvC8d4iozawMJvxt8T1f?si=5b7fb23dc6c94b19'">Escuchar en Spotify</button>
+  </div>
+  <div class="container">
+    <img src="5.jpg" alt="Canción 5">
+    <div class="description">mi lugar favorito, - natalia lafourcade</div>
+    <button onclick="window.location.href='https://open.spotify.com/intl-es/track/7s41ZGjQB5Ur8T0fQlk5uM?si=e68bc258022d44e7'">Escuchar en Spotify</button>
+  </div>
+  <div class="container">
+    <img src="6.jpg" alt="Canción 6">
+    <div class="description">quiero ver - café tacvba</div>
+    <button onclick="window.location.href='https://open.spotify.com/track/2Fxmhks0bxGSBdJ92vM42m'">Escuchar en Spotify</button>
+  </div>
+  <div class="container">
+    <img src="7.jpg" alt="Canción 7">
+    <div class="description">otro atardecer - bad bunny</div>
+    <button onclick="window.location.href='https://open.spotify.com/intl-es/track/0E0DRHf5PfMeor0ZCwB3oT?si=299b06c1bc604cf8'">Escuchar en Spotify</button>
+  </div>
+  <div class="container">
+    <img src="8.jpg" alt="Canción 8">
+    <div class="description">contigo, - los panchos</div>
+    <button onclick="window.location.href='https://open.spotify.com/intl-es/track/0RayTAbupCL4o2F54f9tCP?si=3119f76b77184dfc'">Escuchar en Spotify</button>
+  </div>
+  <div class="container">
+    <img src="9.jpg" alt="Canción 9">
+    <div class="description">bonita, - mon laferte</div>
+    <button onclick="window.location.href='https://open.spotify.com/intl-es/track/3w7MScOk9yCOS1T6wJfZWa?si=5b1a032e789e4e33'">Escuchar en Spotify</button>
+  </div>
+  <div class="container">
+    <img src="10.jpg" alt="Canción 10">
+    <div class="description">la gloria eres tú - los tres diamantes</div>
+    <button onclick="window.location.href='https://open.spotify.com/intl-es/track/79BOX5jI2CAhA8d7GD7FGY?si=20772d43c18d44be'">Escuchar en Spotify</button>
+  </div>
+</div>
+
+
+  <div class="extra-section">
+    <h2></h2>
+    <p>¿Cuál es el mensaje oculto en las canciones anteriores?</p>
+    <input type="text" id="respuestaExtra" placeholder="escribe tu respuesta">
+    <br>
+    <button onclick="validarExtra()">Validar respuesta</button>
+    <br>
+    <a href="pag5.html" target="_blank">
+      <button id="botonExtra">NIVEL 5 ▶</button>
+    </a>
+  </div>
+
+  <script>
+    function validarExtra() {
+      const respuesta = document.getElementById("respuestaExtra").value.trim().toLowerCase();
+      const correcta = "si supieras lo que siento cuando tú me miras,eres tú mi lugar favorito,quiero ver otro atardecer contigo,bonita,la gloria eres tú";
+
+      if (respuesta === correcta) {
+        document.getElementById("botonExtra").style.display = "inline-block";
+        document.getElementById("respuestaExtra").style.borderColor = "green";
+      } else {
+        document.getElementById("botonExtra").style.display = "none";
+        document.getElementById("respuestaExtra").style.borderColor = "red";
+      }
+    }
+  </script>
+
+</body>
+</html>
